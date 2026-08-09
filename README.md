@@ -54,12 +54,34 @@ Two consequences worth knowing before you use this:
   type the firmware flags inbreeding and raises the mutation rate, which scrambles whatever you
   chose. The tool defaults it to `none`, which no badge capable of breeding can match.
 
-## You need k0
+## k0
 
-The tool asks for it on first use and keeps it in your browser's localStorage. It is never written
-into the file. The tool checks what you paste against the badge firmware's own constant,
-`sha256(k0)` beginning `dca9ea49`, taken from `dc34-vault/src/main.rs:42`, and refuses anything
-else. That check is the badge's, not ours.
+```
+7ad84ed0e00aec0499ede65615e1da517c0150230d2abc6ec7b566e621e740b3
+```
+
+Also in [k0.txt](k0.txt). Paste it into the tool on first use; it is kept in your browser's
+localStorage and is never written into the HTML file.
+
+**Published with bunnie's express permission, August 2026.** It was held privately until he
+cleared it.
+
+### What it is
+
+k0 is the AES-256-GCM-SIV key protecting the light gene exchange. It is a **single global secret
+shared by every badge**, not a per-device key. That is why one badge's copy unlocks the protocol
+for all of them, and why there is no rotation story: authenticity in this scheme proves only "some
+badge, somewhere", never *which* badge.
+
+You do not have to trust the value above. The badge firmware carries its own check, a hardcoded
+`sha256(k0)` beginning `dca9ea49` at `dc34-vault/src/main.rs:42`, used by each badge to validate
+its own key. The tool applies that same test and refuses anything failing it. The oracle is
+bunnie's, not ours.
+
+### What it does and does not reach
+
+The light gene exchange, and nothing else. The vault's stored credentials are protected by a
+different, per-device key, and none of that is affected by this.
 
 ## Implementation notes
 
