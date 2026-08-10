@@ -1,7 +1,7 @@
 # DC34 gamete workbench
 
-A browser tool for the DEF CON 34 badge's light gene exchange. Drop a photo of a badge's key QR,
-choose traits, get back a sealed gamete QR to show to its camera.
+A browser tool for the DEF CON 34 badge's light gene exchange. Scan a badge's key QR with a webcam
+or use a photo, choose traits, then get a sealed gamete QR to show to its camera.
 
 Published with bunnie's permission.
 
